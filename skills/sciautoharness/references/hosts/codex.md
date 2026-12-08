@@ -1,27 +1,21 @@
 # Codex host
 
-Read only for actual Codex or its selected profile. The shared [runtime](../runtime.md) owns lifecycle/recovery.
+Read only when running under OpenAI Codex or targeting the `codex` host profile. Shared lifecycle and recovery rules live in [runtime](../runtime.md) and [collaboration](../context-hygiene.md).
 
-For role/ownership decisions or execution/verification/rework handoff, use the authoritative [collaboration protocol](../context-hygiene.md). Default native delegates are read-only; a verifier does not call state-mutating verify. Separate chats and business/control writing require their actual authorization. See [current snapshots](../runtime.md#review-snapshots-and-acceptance) for the exact reviewed version.
+## Native skill discovery and execution
 
-## Native skill
+Codex discovers skills from project and user `.agents/skills/sciautoharness` alongside `AGENTS.md` instructions (`agents/openai.yaml` supplies Codex UI metadata; invoke via `$sciautoharness` or matching tasks). Use the actual file, patch, terminal, and read-only delegation tools exposed in the active session, follow `HARNESS.md` + `RECOVERY.md` → `context`, call `begin` under an approved `codex` policy, and close finished native work with `--executor codex-native`.
 
-Codex discovers documented project/user .agents/skills. Install the direct sciautoharness child of the selected root; the separate instruction home contains AGENTS.md. Use `$sciautoharness` or a matching request. agents/openai.yaml is Codex-specific UI metadata.
+## Independent CLI run
 
-Use actual native file/patch/terminal/delegation tools exposed by this session; names/APIs vary by surface/version. Current inventory takes precedence. After context-first loading, begin with the allowed Codex policy, perform actual work and submit original runId with codex-native. Receipts do not replace actual activity or acceptance.
-
-## Independent run
-
-Use run --host codex --executable LOCAL only with applicable independent-process/model authorization. Exact argv is:
+When independent process/model execution is authorized, `run --host codex --executable LOCAL` invokes `codex` (`cwd` = project, `shell: false`, prompt via `stdin`/EOF) with:
 
 ```text
 exec --sandbox workspace-write -c approval_policy="on-request" --skip-git-repo-check --json -
 ```
 
-Project is cwd; prepared stdin ends with EOF; shell:false. Supported npm entries resolve without launching a shim shell. Sandbox/approval behavior remains Codex-owned, not universally equivalent. A denial is a real failure. No download/provider/model/session/fallback is added.
+Supported npm entries resolve directly without shim shells, preserving Codex's own sandbox/approval enforcement without extra providers, downloads, hooks, or fallbacks.
 
-## Current installation and execution identity
+## Installation and execution binding
 
-Preview --host codex --host-home HOME --skill-root ROOT, review the exact current plan, then apply. The profile uses only that home's fixed AGENTS.md and the explicit direct sciautoharness child. Nearby instruction overrides conservatively require review. The source inventory, plan/record and metadata use the current namespace; unsupported inputs remain unchanged and are refused. Current rollback requires a complete installed transaction and all original plan/backup/object/metadata prechecks; no tree conversion is performed.
-
-The reviewed execution.allowedHosts/defaultHost policy must explicitly permit codex. Native and CLI executors are distinct and remain bound to the original run. Another host or profile cannot relabel it. Spawned run returns a direct processObservation with executionClosed=false and keeps the original run active. Its controller observes actual business activity and relevant descendants ending, then supplies --business-end-reference on same-run submit. This evidence step uses existing permission. Unknown activity retains the original handle and blocks another writer; actual end maps eligible ok to pending_acceptance, eligible failed to failed, and ineligible work to stale factual closure. No extra hooks, providers, permission settings or services are installed. Source/help/version checks are not live model evidence. See [recovery](../recovery-maintenance.md).
+`install-preview --host codex --host-home HOME --skill-root ROOT` targets only `HOME/AGENTS.md` and `ROOT/sciautoharness` (flagging nearby `AGENTS.override.md` files for review). Contracts must permit `codex` in `execution.allowedHosts`/`defaultHost`; native (`codex-native`) and spawned CLI (`processObservation` + `--business-end-reference`) bindings remain distinct on the original run per [runtime](../runtime.md) and [recovery](../recovery-maintenance.md).

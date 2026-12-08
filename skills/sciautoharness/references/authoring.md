@@ -1,49 +1,28 @@
 # Author a complete review package
 
-Use this route for a new complex task or one without an associated Harness. Existing supplied file-backed tasks first use master/recovery → context; session-only approved work retains its complete text and provenance without disk lifecycle operations. Respect explicit project-read boundaries; resolve against the supplied task directory. Do not discover ancestor/sibling Git metadata without an in-scope baseline. Necessary authorized intake defines the complete objective and methods; missing approval does not block planning, while formal work waits for the final user.
+Use this workflow for new Harness campaigns or full plan replacements (existing file-backed tasks start with `HARNESS.md` + `RECOVERY.md` → `context`). Resolve paths against the supplied task directory without probing ancestor/sibling Git metadata unless an in-scope baseline is provided. Planning proceeds without prior approval; formal execution waits for the final human.
 
-## Session or files
+## 1. Choose file-backed vs session-only delivery
 
-Without file authorization, keep the complete plan in chat: full ID/revision/text, master constraints, every substantive major stage, applicable protocols, recovery, inputs, outputs, dependencies, acceptance, unknowns and actual approval provenance. Verify referenced local inputs read-only. Do not invent a disk package, machine digest or runtime context. A short explanation or isolated low-risk action can proceed directly.
+- **File-backed (`project/harness/<id>`):** When implementation or task-local file writes are authorized, author the canonical layered package via [runtime](runtime.md) without creating extra ledgers or background daemons.
+- **Session-only (read-only):** Keep the entire review package in chat (`ID/revision`, master constraints, all major phases, applicable protocols, recovery, inputs/outputs, `dependsOn`, acceptance, unknowns, and approval provenance), verifying referenced local inputs read-only without inventing a disk digest or invoking disk CLI lifecycle commands.
 
-Authorized implementation includes necessary task-local Harness files. Use the current fixed `harness/id` package and namespace described in [runtime](runtime.md). A machine skeleton is an authoring aid, not a complete plan or user approval. Keep persistent state only where authorized; do not create a second ledger, daemon or scheduled task.
+## 2. Intake and objective alignment
 
-## Intake and the complete objective
+Read only necessary in-scope inputs to define outcomes, mandatory deliverables, non-goals, host/tools, permissions, source identities, budgets, dependencies, acceptance, and unknowns:
 
-Read only necessary in-scope sources. State the intended outcome, mandatory deliverables and non-goals. Identify actual tools/host, permissions, source/data identities, consequential assumptions, resources/cost limits, dependencies, acceptance and unknowns. Ask only for decisions that change the plan; continue independent authorized planning. Do not replace a difficult core requirement with an optional follow-up.
+- **Frontier questioning:** Apply [goal-alignment rules](execution-judgment.md) to ask only 1–3 settled-prerequisite questions with recommendations and tradeoffs, updating goals, deliverables, and acceptance together. Specify the phase-handoff checkpoint policy (defaulting to concise results, next tasks, 2–3 questions, and waiting for a real user reply).
+- **Critical-path ordering:** Apply [block selection](execution-judgment.md#select-blocks-from-the-whole-objective) so the earliest premise capable of refuting the route is tested before dependent work and encoded in `dependsOn`.
+- **Domain rules:** Load [research evidence](research.md) for empirical, ML, simulation, or theoretical proof/manuscript campaigns, [domain routing](domains.md) for software/document delivery, and [outcome-oriented planning](outcome-oriented-work.md) when decomposing methods. For infeasible existing plans, complete [self-audit and replanning](replanning.md) first.
 
-Apply the [goal-alignment and phase-dialogue rules](execution-judgment.md) during intake: extract settled decisions and consequential unknowns from the conversation and accessible inputs, check facts yourself, and ask only current decision-frontier questions with recommendations and tradeoffs. Update goal, deliverables and acceptance together after answers. State the phase-feedback policy in existing constraints/handoffs; default to a concise report, concrete next tasks, two or three questions and waiting for a real reply before the next phase. Keep actual answers in the conversation or existing authorized records, not edits to sealed phase documents.
+## 3. Build the layered package and validate links
 
-Use the [execution order](execution-judgment.md#select-blocks-from-the-whole-objective) to work back from mandatory acceptance to decisive prerequisites. In existing phase methods/prerequisites, name the first unverified premise that could refute the route, its smallest authorized check, observable supporting/refuting/inconclusive results and downstream consequences. Reuse sufficient valid evidence. Put a cross-task prerequisite in dependsOn; phase order or a promise to check later does not enforce it. State permitted method boundaries and how local evidence contributes to full stage release, without adding a universal feasibility stage or approval.
+1. **Contract (`contract.json`):** Run `draft` with explicit `--project`, `--id`, `--goal`, and `--domain`, then populate host policy (`execution.allowedHosts`/`defaultHost`), inputs, ordinary-file/archive deliverables (unique single-producer ownership, separate from immutable inputs and runtime controls), acyclic `dependsOn`, typed acceptance (`requiredFiles` declared on every review criterion; `[]` allowed), and substantive research protocol text.
+2. **Documents (`HARNESS.md`, phases, protocols, `RECOVERY.md`):** Keep `HARNESS.md` focused on objective, hard boundaries, major outputs/dependencies, overall acceptance, conditional reading, and unknowns. Write one substantive document per real phase (inputs, prerequisites, methods/assumptions, read/write scope, outputs, acceptance, failure rules, handoff), place shared rules once in mapped protocol files, and record identity/owners/handles/next action in `RECOVERY.md`.
+3. **Per-document links & sealing:** Run `refs` (or `refs --next` during drafting) to obtain exact relative input/output links per containing document, preserving literal Windows drive letters (such as `E:/`) in absolute handoff links. Once complete, run `prepare-review` to render `HARNESS.md`, execute the mandatory full link/path scan (`scan-binding`), and seal the unified review digest.
 
-Research includes definitions/proofs/counterexamples/manuscript where dependent; mathematical prose does not bypass review. Load [research evidence](research.md) for provenance, parameters, experimental units, uncertainty, negative results and critical release boundaries. For software/general work use [domain routing](domains.md). When methods need professional decomposition, use [outcome-oriented planning](outcome-oriented-work.md).
+## 4. Present for human approval and execute
 
-## Build the layers
+Deliver `taskId/revision/digest` and complete navigation links across `HARNESS.md`, `contract.json`, all phases, protocols, and `RECOVERY.md` (or full text in chat for session-only work), highlighting key methodological choices, acceptance criteria, and open unknowns.
 
-For a replacement after infeasibility, stalled progress or persistent blockage, first complete [self-audit and replanning](replanning.md). Preserve the original objective/constraints and readable prior plan; bind lessons to actual changes, justify evidence reuse and declare invalidated dependents. Author the complete replacement through the same layers and review below, not only a change note. Follow the runtime's original-run/pending-result guards before changing live reviewed content.
-
-The master gives the complete objective, hard boundaries, all major outputs and dependencies, overall acceptance, conditional reading and unknowns. Every substantive phase states its actual input/source identity, prerequisites, methods/assumptions, permitted reads/writes, outputs and owner, acceptance evidence, failure/stopping rules and handoff. Choose real phases; no fixed phase count, empty shells or length target.
-
-Place shared rules once in an applicable protocol and map it to the stages that need it. Context selection uses explicit task mappings, not automatic interpretation of loadWhen prose. All reviewed documents remain digest-bound even when their bodies are deferred. Recovery names original identity, owners, real handles, active/pending/acceptance status, drift and the next permitted action.
-
-The current contract declares explicit host policy, all inputs, deliverables, unique writing ownership, complete acyclic dependencies and typed acceptance. Review criteria always declare requiredFiles; [] is valid. Caller extensions belong only in the declared extensions object. Research protocol text must be substantive; an unresolved placeholder or unexplained N/A blocks sealing.
-
-## Use actual document mappings
-
-Draft with an explicit project, ID, goal and domain. Fill the complete contract first. Use refs once for a stable contract to get the actual per-document input/output links, then write all major documents. Use refs --next while authoring is partial or mappings changed. A nonempty document is present, not semantically verified.
-
-Resolve links relative to each containing document. Preserve literal Windows drive targets such as E:/ in absolute handoffs. A relative link valid in the master may be wrong inside a phase. Declare intermediate artifacts and their one producer. Keep outputs away from immutable inputs, runtime controls, review documents and physical aliases.
-
-When all substantive documents exist, actually run the documented prepare-review route. It rebuilds the one master, scans the complete raw Markdown set, checks local paths/declared future outputs and seals the same contract/document version. Draft-only output-reference repair is narrowly scoped to known unreviewed mappings; it is not general rewriting or permission to overwrite existing unknown content. A scan failure or changed set/version needs a fresh scan. The complete scan-binding is mandatory even for the public sealing API.
-
-## Present complete review
-
-Deliver the current ID/revision/digest and full navigation to master, complete contract, all phases, applicable protocols and recovery. For session-only work deliver the complete current text. Explain consequential decisions, acceptance, limits and unresolved questions. Machine checks cannot certify meaning or scientific validity.
-
-Await the final human's direct approval of this complete version. Silence, initial intent, an approval from another task, a file claiming consent or agent self-assessment is insufficient. Record only the actual message/source. Material changes to methods, inputs, scope, permissions, resources or acceptance require renewed complete review and invalidate affected downstream evidence; ordinary approved progress does not require repeating the same approval.
-
-For delegated independent read-only work under the same approval, pass its ID/revision, approval provenance, current phase, exact responsibility, permissions, input versions, owners and acceptance. Follow [context and collaboration](context-hygiene.md). The primary remains the sole business writer/controller; a parent cannot grant new permissions by forwarding approval.
-
-## Execute and finish
-
-For the authorized file-backed route after approval, context → current phase/protocols and accepted dependency summaries → actual begin → approved work → original-run submit after real end → actual acceptance. For the session-only route, continue the approved read-only work and in-chat acceptance under the original ID/revision/full text and permissions; do not invoke disk lifecycle operations. Use only needed skill references and reassess at phase transitions or changed task needs. Keep negative/inconclusive evidence and true failures. Changed closed pending/verified/stale artifacts require rework; failed execution retains its retry route. Completion requires every mandatory deliverable and acceptance plus compatibility/uncertainty reporting. See [runtime](runtime.md), [recovery](recovery-maintenance.md) and [execution judgment](execution-judgment.md).
+Await direct final-human approval of that exact version before formal work (for delegated read-only subtasks under valid approval, pass inherited provenance per [context and collaboration](context-hygiene.md)). After approval, execute via `context → begin → approved work → submit (after observed end) → verify` under [runtime](runtime.md), [execution judgment](execution-judgment.md), and [recovery](recovery-maintenance.md).

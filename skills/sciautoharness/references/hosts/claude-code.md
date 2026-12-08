@@ -1,29 +1,21 @@
 # Claude Code host
 
-Read only for actual Claude Code or its selected profile. Shared [runtime](../runtime.md) owns lifecycle/recovery.
+Read only when running under Claude Code or targeting the `claude-code` host profile. Shared lifecycle and recovery rules live in [runtime](../runtime.md) and [collaboration](../context-hygiene.md).
 
-For role/ownership decisions or execution/verification/rework handoff, use the authoritative [collaboration protocol](../context-hygiene.md). Default native delegates are read-only; a verifier does not call state-mutating verify. Separate chats and business/control writing require their actual authorization. See [current snapshots](../runtime.md#review-snapshots-and-acceptance) for the exact reviewed version.
+## Native skill discovery and execution
 
-## Native skill
+Claude Code discovers `~/.claude/skills/sciautoharness` and project `.claude/skills/sciautoharness` alongside `CLAUDE.md` instructions (invoked via `/sciautoharness` or matching tasks; `agents/openai.yaml` is ignored). Use the session's exposed `Read`/`Glob`/`Grep`/`Edit`/`Write`/`Bash` tools (and `Agent` for read-only delegation when permitted), follow `HARNESS.md` + `RECOVERY.md` → `context`, call `begin` under an approved `claude-code` policy, and close finished native work with `--executor claude-code-native`.
 
-Claude discovers user ~/.claude/skills and project .claude/skills, plus documented plugin routes. Use a direct sciautoharness child and CLAUDE.md instructions. Invoke "/sciautoharness" or matching work. OpenAI UI YAML does not configure Claude.
+## Independent CLI run
 
-Use exposed native Read/Glob/Grep/Edit/Write/Bash tools when present; Agent only when available and permitted. Do not assume Codex functions/collaboration APIs. Follow context-first through the actual terminal tool, begin with allowed Claude policy, perform real native work and submit original runId with claude-code-native. Human review and evidence acceptance remain unchanged.
-
-## Independent run
-
-Authorized run --host claude-code --executable LOCAL invokes:
+When independent process/model execution is authorized, `run --host claude-code --executable LOCAL` invokes the resolved native binary or official npm JS entry (`cwd` = project, `shell: false`, prompt via `stdin`/EOF, no shim shells) with:
 
 ```text
 -p
 ```
 
-Prepared prompt goes through stdin then EOF, with project cwd and shell:false. Resolve existing native executable or supported official npm bin; a shim is not executed. Packaging varies: a native bin/claude.exe package is not assumed to have cli.js.
+Configured print-mode permissions apply as-is; non-interactive permission denials record as real failures without weaker-mode fallbacks or provider overrides.
 
-Normal configured print permissions remain; noninteractive approvals may be denied. No bypass, provider/model/settings/session override or fallback is added. A denial is an actual outcome, not permission to choose a weaker mode.
+## Installation and execution binding
 
-## Current installation and execution identity
-
-Preview --host claude-code --host-home HOME --skill-root ROOT, review the exact current plan, then apply. The profile uses only that home's fixed CLAUDE.md and the explicit direct sciautoharness child. Nearby instruction overrides conservatively require review. The source inventory, plan/record and metadata use the current namespace; unsupported inputs remain unchanged and are refused. Current rollback requires a complete installed transaction and all original plan/backup/object/metadata prechecks; no tree conversion is performed.
-
-The reviewed execution.allowedHosts/defaultHost policy must explicitly permit claude-code. Native and CLI executors are distinct and remain bound to the original run. Another host or profile cannot relabel it. Spawned run returns a direct processObservation with executionClosed=false and keeps the original run active. Its controller observes actual business activity and relevant descendants ending, then supplies --business-end-reference on same-run submit. This evidence step uses existing permission. Unknown activity retains the original handle and blocks another writer; actual end maps eligible ok to pending_acceptance, eligible failed to failed, and ineligible work to stale factual closure. No extra hooks, providers, permission settings or services are installed. Source/help/version checks are not live model evidence. See [recovery](../recovery-maintenance.md).
+`install-preview --host claude-code --host-home HOME --skill-root ROOT` targets only `HOME/CLAUDE.md` and `ROOT/sciautoharness`. Contracts must permit `claude-code` in `execution.allowedHosts`/`defaultHost`; native (`claude-code-native`) and spawned CLI (`processObservation` + `--business-end-reference`) bindings remain distinct on the original run per [runtime](../runtime.md) and [recovery](../recovery-maintenance.md).
